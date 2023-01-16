@@ -42,6 +42,16 @@ Remote repositories change as packages are added and upgraded. To get the latest
 apk update
 ```
 
+### Enable QEMU Guest Agent
+Install Qemu Guest Agent with the following commands
+```
+apk add --no-cache qemu-guest-agent
+rc-update add local default
+echo -e "#!/bin/sh \nqemu-ga -d -p /dev/vport1p1  >> /etc/local.d/Qemu.start
+chmod +x /etc/local.d/Qemu.start
+```
+
+`reboot` vm for the changes to take effect.
 
 ## Docker Installation
 
