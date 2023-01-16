@@ -1,7 +1,31 @@
 ## Alpine Linux Installation
+[Download](https://alpinelinux.org/downloads/)
+[Alpine Package Keeper](https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper#Upgrade_a_Running_System)
 Login pwd - root
 ```
 setup-alpine
+```
+The [setup-alpine](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-alpine) script offers the following configuration options:
+
+> * Keyboard Layout (Local keyboard language and usage mode, e.g. us and variant of us-nodeadkeys.)
+> * Hostname (The name for the computer.)
+> * Network (For example, automatic IP address discovery with the "DHCP" protocol.)
+> * DNS Servers (Domain Name Servers to query. For privacy reasons it is NOT recommended to route every local request to servers like google's   8.8.8.8 .)
+> * Timezone
+> * Proxy (Proxy server to use for accessing the web. Use "none" for direct connections to the internet.)
+> * Mirror (From where to download packages. Choose the organization you trust giving your usage patterns to.)
+> * SSH (Secure SHell remote access server. "Openssh" is part of the default install image. Use "none" to disable remote login, e.g. on laptops.)
+> * NTP (Network Time Protocol client used for keeping the system clock in sync with a time server. Package "chrony" is part of the default install image.)
+> * Disk Mode (Select between diskless (disk="none"), "data" or "sys", as described above.)
+
+### Rebooting and testing the new system
+The relevant commands for this are `poweroff` or `reboot`. 
+
+### Enable community repository
+
+```
+## uncomment community repository
+vi /etc/apk/repositories
 ```
 
 Remote repositories change as packages are added and upgraded. To get the latest list of available packages, use the update command. The command downloads the APKINDEX.tar.gz from each repository and stores it in the local cache, typically /var/cache/apk/, /var/lib/apk/ or /etc/apk/cache/.
@@ -9,13 +33,6 @@ Remote repositories change as packages are added and upgraded. To get the latest
 ```
 apk update
 ```
-
-enable community repository
-
-```
-vi /etc/apk/repositories
-```
-Uncomment community repository
 
 
 ## Docker Installation
@@ -26,8 +43,7 @@ The Docker package is in the 'Community' repository. See [Repositories](https://
 apk add --update docker docker-compose
 ```
 
-
-Connecting to the Docker daemon through its socket requires you to add yourself to the \`docker\` group.
+Connecting to the Docker daemon through its socket requires you to add yourself to the `docker` group.
 
 ```
 addgroup username docker
@@ -40,8 +56,7 @@ rc-update add docker boot
 service docker start
 ```
 
-Isolate containers with a user namespace
-----------------------------------------
+### Isolate containers with a user namespace
 
 ```
 adduser -SDHs /sbin/nologin dockremap
