@@ -42,16 +42,33 @@ Remote repositories change as packages are added and upgraded. To get the latest
 apk update
 ```
 
-### Enable QEMU Guest Agent
-Install Qemu Guest Agent with the following commands
-```
-apk add --no-cache qemu-guest-agent
-rc-update add local default
-echo -e "#!/bin/sh \nqemu-ga -d -p /dev/vport1p1  >> /etc/local.d/Qemu.start
-chmod +x /etc/local.d/Qemu.start
-```
+### Enable QEMU Guest Agent on VM
+[Reference](https://www.ssh.nu/post/proxmox-alpine/)
+#### 1. Check if QEMU guest agent is enabled in the VM options.
+#### 2. Verify QEMU config in VM
+In the VM check `cat /etc/conf.d/qemu-guest-agent` if the output looks like below QEMU is not configured correctly
 
-`reboot` vm for the changes to take effect.
+```
+# Specifies the transport method used to communicate to QEMU on the host side
+# Default: virtio-serial
+#GA_METHOD="virtio-serial"
+
+# Specifies the device path for the communications back to QEMU on the host
+# Default: /dev/virtio-ports/org.qemu.guest_agent.0
+#GA_PATH="/dev/virtio-ports/org.qemu.guest_agent.0"
+```
+To address the issue reconfiguration is required, check the device to add with the below command ;
+``` 
+To check the device ls /dev/vport*
+```
+add the device to config file
+```
+echo 'GA_PATH="/dev/vport{*}p1"' >> /etc/conf.d/qemu-guest-agent
+```
+#### 3. Finally enable QEMU agent to start at boot
+```
+rc-update add qemu-guest-agent
+```
 
 ## Docker Installation
 
