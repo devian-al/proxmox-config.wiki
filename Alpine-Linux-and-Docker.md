@@ -1,4 +1,4 @@
-## Alpine Linux Installation
+## Installation
 ### Useful Links
 
 [Download](https://alpinelinux.org/downloads/)
