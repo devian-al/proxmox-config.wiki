@@ -176,3 +176,4 @@ See also
 
 *   [Creating and Hosting an Alpine Linux Package Repository for Docker Packages](https://www.erianna.com/creating-a-alpine-linux-repository/)
 *   [Running Alpine in a Docker Container](https://wiki.alpinelinux.org/wiki/Running_Alpine_in_a_Docker_Container "Running Alpine in a Docker Container")
+*   [Installing bash](https://www.cyberciti.biz/faq/alpine-linux-install-bash-using-apk-command/)
