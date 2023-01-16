@@ -18,6 +18,7 @@ The [setup-alpine](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-
 > * Hostname (The name for the computer.)
 > * Network (For example, automatic IP address discovery with the "DHCP" protocol.)
 > * DNS Servers (Domain Name Servers to query. For privacy reasons it is NOT recommended to route every local request to servers like google's   8.8.8.8 .)
+> * Setup root password
 > * Timezone
 > * Proxy (Proxy server to use for accessing the web. Use "none" for direct connections to the internet.)
 > * Mirror (From where to download packages. Choose the organization you trust giving your usage patterns to.)
